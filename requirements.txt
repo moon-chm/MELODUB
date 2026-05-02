@@ -1,0 +1,13 @@
+librosa
+demucs
+soundfile
+numpy
+pyyaml
+torch
+torchaudio
+tqdm
+pydub
+syllables
+whisperx
+requests
+pedalboard

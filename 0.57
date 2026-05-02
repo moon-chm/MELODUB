@@ -1,0 +1,4 @@
+Requirement already satisfied: numba in .\venv\lib\site-packages (0.56.4)
+Requirement already satisfied: llvmlite<0.40,>=0.39.0dev0 in .\venv\lib\site-packages (from numba) (0.39.1)
+Requirement already satisfied: numpy<1.24,>=1.18 in .\venv\lib\site-packages (from numba) (1.22.0)
+Requirement already satisfied: setuptools in .\venv\lib\site-packages (from numba) (57.4.0)

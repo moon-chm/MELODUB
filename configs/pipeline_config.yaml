@@ -1,0 +1,62 @@
+# MELODUB Pipeline Configuration
+
+audio:
+  sample_rate: 44100
+  bit_depth: 32float
+  channels: 2
+  format: wav
+
+paths:
+  input_dir: "inputs"
+  output_dir: "outputs"
+  models_dir: "models"
+
+models:
+  demucs:
+    name: "htdemucs_ft"
+    device: "cuda" # or "cpu"
+  groq_whisper:
+    model: "whisper-large-v3"
+    api_url: "https://api.groq.com/openai/v1/audio/transcriptions"
+  analysis:
+    hop_length: 512
+    n_fft: 2048
+
+force_language: null # Set to "en", "hi", etc. to override
+target_language: "hi" 
+
+llm:
+  model: "llama-3.3-70b-versatile"
+  base_url: "https://api.groq.com/openai/v1"
+  api_key: ""
+  timeout: 60
+
+pipeline:
+  fail_fast:
+    - "separation"
+    - "transcription"
+    - "translation"
+    - "synthesis"
+  fail_safe:
+    - "analysis"
+
+xtts_remote:
+  enabled: true
+  api_url: "https://router.huggingface.co/hf-inference/models/coqui/XTTS-v2"
+  timeout: [3, 20]
+  retries: 2
+  concurrency: 3
+  chunking:
+    target_chars: 200
+    max_duration_span: 30.0
+    crossfade_ms: 300
+
+mastering:
+  target_lufs: -14
+  target_peak: -1.0
+  vocal_boost_db: 2.0
+  compressor:
+    ratio: 3.0
+    attack_ms: 20.0
+    release_ms: 100.0
+    threshold_db: -20.0

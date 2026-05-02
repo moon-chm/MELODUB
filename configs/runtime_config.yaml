@@ -1,0 +1,12 @@
+# MELODUB Runtime Configuration
+
+device: cpu         # Default: auto, cpu, or cuda
+force_cpu: true     # If true, disables CUDA visibility for all processes
+
+models:
+  whisper_model: large-v2
+  compute_type: int8 # int8 for CPU, float16 for GPU recommended
+
+logging:
+  level: INFO
+  standard_format: "[PHASE {phase}] {status}: {message}"

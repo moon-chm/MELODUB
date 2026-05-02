@@ -1,0 +1,43 @@
+# MELODUB venv_audio Locked Dependencies
+# Python Version: 3.10.0
+# CUDA Support: cu121 (Compatible with Driver 595.97 / CUDA 13.2)
+# Re-generation Date: 2026-04-10
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.3.1+cu121
+torchaudio==2.3.1+cu121
+torchvision==0.18.1+cu121
+numpy>=1.24.4,<2.0.0
+transformers==4.40.1
+coqui-tts==0.27.5
+pydantic<2.0.0
+librosa==0.10.1
+soundfile==0.12.1
+pedalboard==0.9.22
+pyyaml
+tqdm
+pydub
+syllables
+scipy
+matplotlib
+inflect
+anyascii
+pysbd
+coqpit-config
+monotonic-alignment-search
+ko-speech-tools
+coqui-tts-trainer
+six
+regex
+requests
+huggingface-hub
+safetensors
+tokenizers
+packaging
+psutil
+dora-search
+julius
+openunmix
+demucs==4.0.1
+pedalboard==0.9.22
